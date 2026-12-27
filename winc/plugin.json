@@ -1,0 +1,111 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "code",
+  "id": "opencode.commit",
+  "name": "%plugin.name%",
+  "description": "%plugin.description%",
+  "version": "0.1.0",
+  "license": "MIT",
+  "winc": ">=0.4.1-nightly.1",
+  "permissions": [
+    "process",
+    { "kind": "process", "command": "python3" }
+  ],
+  "main": {
+    "command": "python3 ${plugin:dir}/main.py",
+    "files": ["core.py"]
+  },
+  "contributes": {
+    "settings": [
+      {
+        "key": "command",
+        "title": "%setting.command.title%",
+        "description": "%setting.command.description%",
+        "type": "string",
+        "default": "opencode"
+      },
+      {
+        "key": "args",
+        "title": "%setting.args.title%",
+        "description": "%setting.args.description%",
+        "type": "string",
+        "default": "run --archived"
+      },
+      {
+        "key": "agent",
+        "title": "%setting.agent.title%",
+        "description": "%setting.agent.description%",
+        "type": "string",
+        "default": ""
+      },
+      {
+        "key": "model",
+        "title": "%setting.model.title%",
+        "description": "%setting.model.description%",
+        "type": "string",
+        "default": ""
+      },
+      {
+        "key": "instructions",
+        "title": "%setting.instructions.title%",
+        "description": "%setting.instructions.description%",
+        "type": "string",
+        "default": "",
+        "multiline": true
+      },
+      {
+        "key": "maxDiffChars",
+        "title": "%setting.maxDiffChars.title%",
+        "description": "%setting.maxDiffChars.description%",
+        "type": "number",
+        "default": 60000,
+        "min": 1000,
+        "integer": true
+      },
+      {
+        "key": "timeoutSeconds",
+        "title": "%setting.timeoutSeconds.title%",
+        "description": "%setting.timeoutSeconds.description%",
+        "type": "number",
+        "default": 120,
+        "min": 5,
+        "max": 600,
+        "integer": true
+      }
+    ],
+    "pages": [
+      {
+        "id": "commit",
+        "title": "%page.commit.title%"
+      }
+    ],
+    "buttons": [
+      {
+        "command": "page:opencode.commit.commit",
+        "where": "statusBar",
+        "title": "%button.open.title%",
+        "icon": "winc:git-commit"
+      }
+    ],
+    "menus": [
+      {
+        "command": "main:opencode.commit.generate",
+        "where": ["repository", "project"],
+        "title": "%menu.generate.title%",
+        "icon": "winc:generate"
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "ctrl+alt+g",
+        "command": "main:opencode.commit.generate"
+      },
+      {
+        "key": "cmd+alt+g",
+        "command": "main:opencode.commit.generate",
+        "platforms": ["macos"]
+      }
+    ]
+  }
+}

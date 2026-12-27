@@ -1,0 +1,21 @@
+{
+  "plugin.name": "OpenCode Commit Message",
+  "plugin.description": "Generate Git commit messages with the opencode CLI from the staged diff.",
+  "setting.command.title": "opencode executable",
+  "setting.command.description": "Path to the opencode executable. Use an absolute path when Winc cannot find opencode on PATH.",
+  "setting.args.title": "Base arguments",
+  "setting.args.description": "Arguments placed before --agent and --model, written as a space-separated list such as run --archived. Use run for older opencode versions without --archived. Quoted arguments and a JSON string array are also accepted.",
+  "setting.agent.title": "Agent",
+  "setting.agent.description": "Value passed with --agent. Leave empty to use opencode's own default agent. To use the bundled prompt template, copy .opencode/agents/commit-msg.md into the repository and set this to commit-msg.",
+  "setting.model.title": "Model",
+  "setting.model.description": "Optional value passed with --model, for example google/gemini-3.8-flash. Leave empty to use the default model.",
+  "setting.instructions.title": "Extra instructions",
+  "setting.instructions.description": "Extra instructions appended to the prompt, such as a preferred language or a stricter subject length.",
+  "setting.maxDiffChars.title": "Maximum diff characters",
+  "setting.maxDiffChars.description": "Maximum number of diff characters sent to the model. Larger diffs are truncated.",
+  "setting.timeoutSeconds.title": "Timeout (seconds)",
+  "setting.timeoutSeconds.description": "Abort generation after this many seconds. The Winc run limit is 600 seconds.",
+  "page.commit.title": "OpenCode Commit",
+  "button.open.title": "OpenCode Commit",
+  "menu.generate.title": "Generate Commit Message (OpenCode)"
+}

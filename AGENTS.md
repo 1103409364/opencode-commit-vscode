@@ -10,8 +10,9 @@ VS Code extension that generates a commit message by piping `git diff --cached` 
 - `install.sh` — local install by copying files into the VS Code extensions dir.
 - `README.md` — user docs, written in Chinese; keep it that way when editing.
 - `.opencode/agents/commit-msg.md` — optional opencode agent template (no tools, single step); not installed by `install.sh`.
+- `winc/` — independent Winc `0.4.1-nightly.1` `code` plugin port (`plugin.json`, `main.py`, `core.py`, `locales/`, `tests/`, `OVERVIEW.md`). It shares the same prompt/cleanup/settings semantics as `extension.js`; Winc has no API to fill the Git commit box, so it shows an editable page with Copy instead. Keep it isolated from the VS Code extension.
 
-No bundler, no `node_modules`, no lockfile, no lint/typecheck/CI. Runtime deps are Node built-ins and the `vscode` module only.
+No bundler, no `node_modules`, no lockfile, no lint/typecheck/CI. VS Code runtime deps are Node built-ins and the `vscode` module only; the Winc plugin uses Python 3 stdlib only.
 
 ## Commands
 
@@ -19,11 +20,15 @@ No bundler, no `node_modules`, no lockfile, no lint/typecheck/CI. Runtime deps a
 npm test                 # = node scripts/smoke-test.js
 ./install.sh             # copy into ~/.vscode/extensions/opencode.opencode-commit-message-<version>/
 npm run package          # runs `vsce` from PATH; vsce is NOT a dependency
+python3 -m unittest discover -s winc/tests -p 'test_*.py' -v
+winc plugin check winc   # validates the Winc manifest and locales
+winc plugin pack winc    # optional: build winc/opencode.commit-<version>.zip
 ```
 
 - After editing `extension.js`, re-run `./install.sh` and then `Developer: Reload Window`. The install dir is version-keyed, so a version bump leaves the old copy behind.
 - `npm run package` fails unless `vsce` is installed globally (`npm i -g @vscode/vsce`) or invoked as `npx @vscode/vsce package`.
-- `install.sh` copies only `package.json`, `extension.js`, `README.md`; `scripts/` is excluded via `.vscodeignore` and must not be added to the copy list. `.vscodeignore` also keeps `AGENTS.md`, `install.sh` and `*.vsix` out of the packaged VSIX.
+- `install.sh` copies only `package.json`, `extension.js`, `README.md`; `scripts/` is excluded via `.vscodeignore` and must not be added to the copy list. `.vscodeignore` also keeps `AGENTS.md`, `install.sh`, `winc/**` and `*.vsix` out of the packaged VSIX.
+- Winc plugin `plugin.json` `args` is a string (Winc settings have no arbitrary string-array type); `core.parse_args` accepts a space-separated string, quoted arguments or a JSON string array. `timeoutSeconds` is clamped to `600` because of the `winc/run` limit. Plugin `main.files` must list `core.py`; Winc discovers `locales/*.json` automatically.
 
 ## Testing quirks
 

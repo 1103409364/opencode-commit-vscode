@@ -1,0 +1,21 @@
+{
+  "plugin.name": "OpenCode 提交信息",
+  "plugin.description": "通过 opencode CLI 根据暂存区 diff 生成 Git 提交信息。",
+  "setting.command.title": "opencode 可执行文件",
+  "setting.command.description": "opencode 可执行文件的路径。如果 Winc 在 PATH 中找不到 opencode，请填写绝对路径。",
+  "setting.args.title": "基础参数",
+  "setting.args.description": "放在 --agent 和 --model 之前的参数，用空格分隔，例如 run --archived。老版本 opencode 没有 --archived 时改成 run。带空格的参数可用引号包裹，也支持 JSON 字符串数组。",
+  "setting.agent.title": "Agent",
+  "setting.agent.description": "通过 --agent 传入的值。留空使用 opencode 自己的默认 agent。想用自带的提示词模板，把 .opencode/agents/commit-msg.md 复制到目标仓库，再填 commit-msg。",
+  "setting.model.title": "模型",
+  "setting.model.description": "可选的 --model 值，例如 google/gemini-3.8-flash。留空使用默认模型。",
+  "setting.instructions.title": "额外指令",
+  "setting.instructions.description": "附加到 prompt 的额外要求，例如「用中文」或「subject 不超过 50 字符」。",
+  "setting.maxDiffChars.title": "diff 字符上限",
+  "setting.maxDiffChars.description": "发给模型的 diff 字符上限，超出会截断。",
+  "setting.timeoutSeconds.title": "超时时间（秒）",
+  "setting.timeoutSeconds.description": "超过这个秒数就中止生成。Winc 单次运行上限为 600 秒。",
+  "page.commit.title": "OpenCode 提交信息",
+  "button.open.title": "OpenCode 提交信息",
+  "menu.generate.title": "生成提交信息（OpenCode）"
+}
